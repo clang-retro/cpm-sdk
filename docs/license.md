@@ -2,9 +2,14 @@
 
 Copyright (C) clang-retro contributors.
 
-The SDK is free software under the GNU Affero General Public License,
-version 3 only (`AGPL-3.0-only`), like the other clang-retro SDKs; the full
-text is in [LICENSE](../LICENSE). These parts keep their own licenses:
+The SDK is free software under the Apache License v2.0 with LLVM
+Exceptions (`Apache-2.0 WITH LLVM-exception`), the license of the LLVM
+Project. The full text is in [LICENSE](../LICENSE). If you compile a
+program with the SDK and parts of the SDK go into the program, the LLVM
+exception lets you distribute the program without the notices that
+sections 4(a), 4(b) and 4(d) of the license ask for.
+
+These parts keep their own licenses:
 
 - `tools/cpm86run` comes from [ntvdm](https://github.com/davidly/ntvdm) and
   `tools/ntvcm` from [ntvcm](https://github.com/davidly/ntvcm), both by
@@ -24,7 +29,7 @@ the SDK's own code:
 
 So you may distribute your programs under any license you like, as long as
 you include picolibc's notices. The examples and tests here are under the
-AGPL, like the rest of the SDK; code you copy from them comes with it.
+Apache License v2.0 with LLVM Exceptions, like the rest of the SDK.
 
 CP/M itself is not part of the SDK. `tools/qemu/cpm86-qemu.py` downloads
 CP/M-86 1.1 when it runs, and ntvcm emulates the CP/M 2.2 BDOS itself.

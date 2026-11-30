@@ -13,7 +13,7 @@
 //       CP/M-86 Plus); otherwise 0
 //   -m  print the memory model and group addresses on stderr
 //
-// SPDX-License-Identifier: AGPL-3.0-or-later
+// SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
 
 #include <djl_os.hxx>
 
