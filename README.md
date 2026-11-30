@@ -1,5 +1,8 @@
 # cpm-sdk
 
+[![built with clang-retro](https://clang-retro.github.io/assets/brand/badges/built-with.svg)](https://clang-retro.github.io/)
+[![target: CP/M](https://clang-retro.github.io/assets/brand/badges/cpm.svg)](https://github.com/clang-retro/cpm-sdk)
+
 An SDK for CP/M programs built with clang from
 [clang-retro/llvm](https://github.com/clang-retro/llvm):
 
