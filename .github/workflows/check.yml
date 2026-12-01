@@ -36,6 +36,7 @@ jobs:
           sh -n tests/run-tests.sh
           sh -n tests/run-tests-80.sh
           python3 -m py_compile tools/qemu/cpm86-qemu.py
+          python3 -m py_compile tools/completeness.py
       - name: Build cpm86run
         run: make -C tools/cpm86run
       - name: Build ntvcm

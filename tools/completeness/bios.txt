@@ -1,0 +1,43 @@
+# The BIOS entry points of the CP/M versions that the SDK supports, from
+# the Digital Research system guides. This list is the reference for
+# tools/completeness.py. Refer to docs/completeness.md.
+#
+# Columns: name, description, systems. The systems are 22 (CP/M 2.2),
+# 86 (CP/M-86 1.1) and 3 (CP/M 3). The entry numbers are not the same on
+# all systems, so the tool finds an entry by its name. The two reserved
+# entries of CP/M 3 are not in the list.
+BOOT	Cold start (INIT on CP/M-86)	22 86 3
+WBOOT	Warm start	22 86 3
+CONST	Console status	22 86 3
+CONIN	Console input	22 86 3
+CONOUT	Console output	22 86 3
+LIST	List output	22 86 3
+PUNCH	Punch (auxiliary) output	22 86 3
+READER	Reader (auxiliary) input	22 86 3
+HOME	Move to track 0	22 86 3
+SELDSK	Select disk	22 86 3
+SETTRK	Set track	22 86 3
+SETSEC	Set sector	22 86 3
+SETDMA	Set DMA address	22 86 3
+READ	Read sector	22 86 3
+WRITE	Write sector	22 86 3
+LISTST	List status	22 86 3
+SECTRAN	Translate sector	22 86 3
+SETDMAB	Set DMA segment base	86
+GETSEGB	Get memory segment table	86
+GETIOB	Get I/O byte	86
+SETIOB	Set I/O byte	86
+CONOST	Console output status	3
+AUXIST	Auxiliary input status	3
+AUXOST	Auxiliary output status	3
+DEVTBL	Character device table address	3
+DEVINI	Initialize character device	3
+DRVTBL	Drive table address	3
+MULTIO	Set multi-sector count	3
+FLUSH	Flush buffers	3
+MOVE	Memory to memory move	3
+TIME	Time and date	3
+SELMEM	Select memory bank	3
+SETBNK	Set bank for DMA	3
+XMOVE	Set banks for MOVE	3
+USERF	OEM function	3
