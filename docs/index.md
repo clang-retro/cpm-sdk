@@ -24,5 +24,7 @@ For CP/M-80, refer to [CP/M-80](cpm80.md).
 - [Running programs](running.md)
 - [Tests](testing.md)
 - [CP/M-80](cpm80.md): the Z80, 8080 and 8085 targets.
+- [Completeness](completeness.md): how much of the CP/M interface the
+  SDK covers, and how to measure it.
 - [License](license.md): the licenses of the SDK and of the programs
   that you build.

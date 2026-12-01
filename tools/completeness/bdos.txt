@@ -1,0 +1,82 @@
+# The BDOS functions of the CP/M versions that the SDK supports, from the
+# Digital Research programmer's guides. This list is the reference for
+# tools/completeness.py. Refer to docs/completeness.md.
+#
+# Columns: function number, name, systems. The systems are 22 (CP/M 2.2),
+# 86 (CP/M-86 1.1) and 3 (CP/M 3). Function 59 is "Program Load" on
+# CP/M-86 1.1 and "Load Overlay" on CP/M 3; it counts one time.
+0	System Reset	22 86 3
+1	Console Input	22 86 3
+2	Console Output	22 86 3
+3	Reader (Auxiliary) Input	22 86 3
+4	Punch (Auxiliary) Output	22 86 3
+5	List Output	22 86 3
+6	Direct Console I/O	22 86 3
+7	Get I/O Byte / Auxiliary Input Status	22 86 3
+8	Set I/O Byte / Auxiliary Output Status	22 86 3
+9	Print String	22 86 3
+10	Read Console Buffer	22 86 3
+11	Get Console Status	22 86 3
+12	Return Version Number	22 86 3
+13	Reset Disk System	22 86 3
+14	Select Disk	22 86 3
+15	Open File	22 86 3
+16	Close File	22 86 3
+17	Search for First	22 86 3
+18	Search for Next	22 86 3
+19	Delete File	22 86 3
+20	Read Sequential	22 86 3
+21	Write Sequential	22 86 3
+22	Make File	22 86 3
+23	Rename File	22 86 3
+24	Return Login Vector	22 86 3
+25	Return Current Disk	22 86 3
+26	Set DMA Address	22 86 3
+27	Get Allocation Vector Address	22 86 3
+28	Write Protect Disk	22 86 3
+29	Get Read-Only Vector	22 86 3
+30	Set File Attributes	22 86 3
+31	Get Disk Parameter Block Address	22 86 3
+32	Set/Get User Code	22 86 3
+33	Read Random	22 86 3
+34	Write Random	22 86 3
+35	Compute File Size	22 86 3
+36	Set Random Record	22 86 3
+37	Reset Drive	22 86 3
+40	Write Random with Zero Fill	22 86 3
+41	Test and Write Record	3
+42	Lock Record	3
+43	Unlock Record	3
+44	Set Multi-Sector Count	3
+45	Set BDOS Error Mode	3
+46	Get Disk Free Space	3
+47	Chain to Program	3
+48	Flush Buffers	3
+49	Get/Set System Control Block	3
+50	Direct BIOS Call	86 3
+51	Set DMA Segment Base	86
+52	Get DMA Segment Base	86
+53	Get Maximum Memory	86
+54	Get Absolute Maximum Memory	86
+55	Allocate Memory	86
+56	Allocate Absolute Memory	86
+57	Free Memory	86
+58	Free All Memory	86
+59	Program Load / Load Overlay	86 3
+60	Call Resident System Extension	3
+98	Free Blocks	3
+99	Truncate File	3
+100	Set Directory Label	3
+101	Return Directory Label Data	3
+102	Read File Date Stamps and Password Mode	3
+103	Write File XFCB	3
+104	Set Date and Time	3
+105	Get Date and Time	3
+106	Set Default Password	3
+107	Return Serial Number	3
+108	Get/Set Program Return Code	3
+109	Get/Set Console Mode	3
+110	Get/Set Output Delimiter	3
+111	Print Block	3
+112	List Block	3
+152	Parse Filename	3
