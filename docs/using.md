@@ -48,7 +48,8 @@ Code is for the 8086, which runs on every PC.
   `mkdir` fails with `ENOSYS`.
 - `time` and `clock_gettime` read the clock on CP/M-86 Plus (BDOS 105);
   CP/M-86 1.1 has none, and they fail with `ENOSYS`.
-- `<cpm.h>` declares `bdos(fn, dx)` (as in BDS C and Aztec C), the BDOS
-  version, the base page, and `getch`, `getche`, `kbhit`, `putch` and
-  `cputs`.
+- `<cpm.h>` declares `bdos(fn, dx)` (as in BDS C and Aztec C), names
+  and data structures for all BDOS functions, `bios()`, the BDOS version,
+  the base page, and `getch`, `getche`, `kbhit`, `putch` and `cputs`.
+  Refer to [The `<cpm.h>` header](cpm-h.md).
 - C++ is compiled without exceptions and RTTI by default.

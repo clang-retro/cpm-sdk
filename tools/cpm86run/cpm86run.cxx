@@ -44,6 +44,8 @@ CDJLTrace tracer;
 // the end of conventional memory.
 static const uint16_t StubSeg = 0x0040;
 static const uint16_t BdosStub = 0x0000;   // int 69h; db 0E0h; iret
+static const uint16_t DpbOff = 0x0020;     // the disk parameter block of A:
+static const uint16_t AllocOff = 0x0040;   // the allocation vector of A:
 static const uint16_t ExitStub = 0x0010;   // int 69h; db 0FFh; hlt
 static const uint16_t CcpSeg = 0x0050;     // 96-byte CCP stack below 0100h
 static const uint16_t CcpSp = 0x00f0;
@@ -670,6 +672,35 @@ static void bdos()
             break;
         }
         case 37: result = 0; break;                 // reset drive
+        case 27: // get allocation vector address: ES:BX
+        case 31: // get DPB address: ES:BX
+        {
+            uint16_t off = fn == 27 ? AllocOff : DpbOff;
+            cpu.set_es( StubSeg );
+            cpu.set_ax( off );
+            cpu.set_bx( off );
+            setResult = false;
+            break;
+        }
+        case 50: // direct BIOS call: the descriptor (func, CX, DX) at DS:DX
+        {
+            const uint8_t * d = mem( ds, dx );
+            uint8_t c = d[1];
+            switch ( d[0] )
+            {
+                case 2: result = console_status() ? 0xff : 0; break;  // CONST
+                case 3: result = get_key(); break;                    // CONIN
+                case 4: case 6: put_char( c ); break;                 // CONOUT, PUNCH
+                case 7: result = get_key(); break;                    // READER
+                case 5: break;                                        // LIST: discarded
+                case 15: result = 0xff; break;                        // LISTST: ready
+                default:
+                    if ( g_trace )
+                        tracer.Trace( "unimplemented bios function %u\n", d[0] );
+                    break;
+            }
+            break;
+        }
         case 51: g_dmaSeg = dx; break;
         case 52: // get DMA: ES:BX
             cpu.set_es( g_dmaSeg );
@@ -924,6 +955,10 @@ int main( int argc, char * argv[] )
     static const uint8_t bdosStub[] = { 0xcd, 0x69, 0xe0, 0xcf };      // int 69h; db 0e0h; iret
     static const uint8_t exitStub[] = { 0xcd, 0x69, 0xff, 0xf4 };      // int 69h; db 0ffh; hlt
     memcpy( mem( StubSeg, BdosStub ), bdosStub, sizeof( bdosStub ) );
+    // The DPB of the standard 8-inch single density disk, for functions 27 and 31.
+    static const uint8_t dpb[] = { 26, 0, 3, 7, 0, 242, 0, 63, 0, 0xc0, 0, 16, 0, 2, 0 };
+    memcpy( mem( StubSeg, DpbOff ), dpb, sizeof( dpb ) );
+    memset( mem( StubSeg, AllocOff ), 0, 31 );
     memcpy( mem( StubSeg, ExitStub ), exitStub, sizeof( exitStub ) );
     wr16( 0, 0xe0 * 4, BdosStub );
     wr16( 0, 0xe0 * 4 + 2, StubSeg );

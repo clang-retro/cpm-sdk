@@ -15,7 +15,7 @@ these systems:
 
 The SDK has a C library, emulators for tests, and examples.
 
-Completeness: 20% ([how we measure](docs/completeness.md))
+Completeness: 100% ([how we measure](docs/completeness.md))
 
 ## Quick start
 
