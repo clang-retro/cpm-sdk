@@ -18,7 +18,8 @@ everything under [C programs](using.md#c-programs) holds, with these differences
 - `exit(status)` sets the program return code on CP/M 3 (BDOS 108).
   `time` reads the clock on CP/M 3 and MP/M (BDOS 105); CP/M 2.2 has none.
 - `<cpm.h>`'s `bdos(fn, de)` calls `0005h` with the function in C and the
-  parameter in DE, and returns BA (HL).
+  parameter in DE, and returns BA (HL). `bios()` calls the BIOS jump
+  vector on CP/M 2.2 and BDOS function 50 on CP/M 3.
 - `int` is 16 bits, `long` 32 and `long long` 64. `float`, `double` and
   `long double` are all IEEE single precision, in software, as in most
   compilers for 8-bit processors: double precision is too big for a 64 KiB

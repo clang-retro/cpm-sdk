@@ -61,10 +61,10 @@ def layer_files(picolibc):
 # Find the BDOS functions that the C library calls. A function is called
 # when a BDOS_* macro with its number is used in a line that is not the
 # macro's #define. Returns a set of function numbers.
-def bdos_used(sources):
+def bdos_used(sources, header):
     texts = [read_text(p) for p in sources]
     values = {}
-    for t in texts:
+    for t in texts + [read_text(header)]:
         for name, num in DEFINE_RE.findall(t):
             if name.startswith("BDOS_"):
                 values[name] = int(num)
@@ -81,13 +81,17 @@ def bdos_used(sources):
 
 # Find the names that the public header <cpm.h> gives. Returns a set of
 # BDOS function numbers (from BDOS_* macros) and a set of BIOS entry
-# names (from BIOS_* macros).
+# names (from BIOS_* macros). BIOS names count only when the header also
+# declares bios(), because a name alone does not let a program call the
+# BIOS.
 def public_names(header):
     bdos, bios = set(), set()
-    for name, num in DEFINE_RE.findall(read_text(header)):
+    text = read_text(header)
+    has_bios = re.search(r"\bbios\s*\(", text) is not None
+    for name, num in DEFINE_RE.findall(text):
         if name.startswith("BDOS_"):
             bdos.add(int(num))
-        else:
+        elif has_bios:
             bios.add(name[len("BIOS_"):])
     return bdos, bios
 
@@ -106,7 +110,7 @@ def main():
 
     header, sources = layer_files(args.picolibc)
     pub_bdos, pub_bios = public_names(header)
-    lib_bdos = bdos_used(sources)
+    lib_bdos = bdos_used(sources, header)
 
     bdos_ref = read_reference("bdos.txt")
     bios_ref = read_reference("bios.txt")

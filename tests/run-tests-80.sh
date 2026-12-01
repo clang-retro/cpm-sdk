@@ -30,7 +30,7 @@ fi
 cpus=${*:-z80 i8080}
 
 # name, arguments (+ for a space), exit status
-tests="args:one+two:7 files::0 memory::0 stdin::0 bdos:filename:0"
+tests="args:one+two:7 files::0 memory::0 stdin::0 bdos:filename:0 cpmapi::0"
 
 fail=0
 for cpu in $cpus; do
