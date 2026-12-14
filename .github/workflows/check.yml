@@ -26,7 +26,7 @@ jobs:
   check:
     runs-on: ubuntu-24.04
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           persist-credentials: false
       - name: Scripts
@@ -69,7 +69,7 @@ jobs:
           fi
       - name: Get compiler-rt's builtins
         if: env.HAVE_CPM == '1' || env.HAVE_CPM80 == '1'
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: clang-retro/llvm
           ref: ${{ env.LLVM_SHA }}
@@ -82,14 +82,14 @@ jobs:
           persist-credentials: false
       - name: Get picolibc
         if: env.HAVE_CPM == '1' || env.HAVE_CPM80 == '1'
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: clang-retro/picolibc
           path: picolibc
           persist-credentials: false
       - name: Get JWlink
         if: env.HAVE_CPM == '1'
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
         with:
           repository: clang-retro/jwlink
           path: jwlink
