@@ -39,11 +39,13 @@ for m in $models; do
     # <filesystem> needs about 62 KiB of code: the tiny model has 64 KiB
     # for code and data together.
     [ "$name-$m" = fs-tiny ] && continue
-    # A C++ test is C++26. std::format does not fit in the 64 KiB code
-    # segment of the tiny and small models (cxx26.cpp, -DNO_FORMAT).
+    # A C++ test is C++26. std::format of a floating-point value does not
+    # fit in the 64 KiB code segment, and in the tiny model std::format
+    # does not fit at all (cxx26.cpp).
     src=$here/$name.c cc=clang lang=
     if [ -f "$here/$name.cpp" ]; then
-      src=$here/$name.cpp cc=clang++ lang="-std=c++2c -DNO_FORMAT"
+      src=$here/$name.cpp cc=clang++ lang="-std=c++2c -DNO_FLOAT_FORMAT"
+      [ "$m" = tiny ] && lang="$lang -DNO_FORMAT"
     fi
     if ! "$BIN/$cc" --target=i8086-unknown-cpm -mcmodel=$m \
         --sysroot="$SYSROOT" -Os -Wall -Werror $lang $CLANG_FLAGS \

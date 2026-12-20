@@ -25,10 +25,15 @@ small models. It uses the libc++ script of
   libraries in `lib/<model>/eh/`, with the setjmp-based unwinder.
 - There are no threads.
 - The code of a program must fit in 64 KiB (small) or the code and data
-  together in 64 KiB (tiny). `std::format` and `std::print` need about
-  95 KiB of code on the 8086, because they include the formatters of all
-  argument types. Thus they do not fit. Use `snprintf` or
-  `std::to_chars` to format numbers.
+  together in 64 KiB (tiny).
+- `std::format` and `std::print` work in the small model for integers,
+  strings, characters, `bool`, pointers and ranges. A floating-point
+  argument links the floating-point formatters, about 45 KiB of code.
+  Thus it does not fit. Use `snprintf` or `std::to_chars` to format
+  floating-point numbers. In the tiny model `std::format` does not fit.
+- In the tiny and small models, a floating-point argument of
+  `std::format` is a `handle`, as an argument of a user type is. Thus
+  `basic_format_arg::visit` gives a `handle` for it, not a `double`.
 - The terminate message does not demangle names.
 - The console can not seek. Thus `std::cin.sync()` can not give back
   the characters that the stream has read and not used.

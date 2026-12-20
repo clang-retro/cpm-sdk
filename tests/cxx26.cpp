@@ -1,8 +1,13 @@
 // C++26 test: ranges, std::format, coroutines, std::expected, std::mdspan,
 // std::flat_map, saturation arithmetic and C++26 language features. It
-// prints "ALL PASSED" when every check passes. -DNO_FORMAT leaves out
-// std::format, whose code does not fit in 64 KiB (the code segment of the
-// tiny and small memory models).
+// prints "ALL PASSED" when every check passes. -DNO_FLOAT_FORMAT leaves
+// out std::format of a floating-point value, whose code does not fit in
+// the 64 KiB code segment of the small and compact memory models.
+// -DNO_RANGE_FORMAT leaves out std::format of a range, which does not fit
+// with the rest of the test in the compact model, where far data pointers
+// make the code larger.
+// -DNO_FORMAT leaves out all of std::format, for the tiny model, which has
+// 64 KiB for code and data together.
 //
 //   clang++ -std=c++2c -Os cxx26.cpp -o cxx26.exe
 #include <algorithm>
@@ -148,15 +153,18 @@ static void test_format() {
         std::string("0x00ff 101 10"));
   check("format long", std::format("{}", 1234567890L),
         std::string("1234567890"));
+#ifndef NO_RANGE_FORMAT
   check("format range", std::format("{}", std::vector{1, 2, 3}),
         std::string("[1, 2, 3]"));
+#endif
   check("format bool/char", std::format("{} {} {:?}", true, 'x', "q"),
         std::string("true x \"q\""));
+#ifndef NO_FLOAT_FORMAT
   check("format float", std::format("{:.3f}", 3.14159),
         std::string("3.142"));
+#endif
   check("formatted_size", std::formatted_size("{:08}", -12), 8u);
 }
-
 #endif
 
 /// Test a generator coroutine.
