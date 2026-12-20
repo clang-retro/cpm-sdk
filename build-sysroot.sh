@@ -74,6 +74,7 @@ if [ -z "$NO_CXX" ]; then
   DOS_SDK=${DOS_SDK:-$here/../dos-sdk}
   [ -f "$DOS_SDK/scripts/build-libcxx.sh" ] ||
     { echo "set DOS_SDK to a clang-retro/dos-sdk checkout, or NO_CXX=1" >&2; exit 1; }
+  mkdir -p "$WORK/libcxx"
   OS=cpm MODELS="${MODELS:-tiny small}" SYSROOT=$out WORK=$WORK/libcxx \
     LLVM_SRC=$LLVM_SRC sh "$DOS_SDK/scripts/build-libcxx.sh"
 fi
