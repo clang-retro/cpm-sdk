@@ -28,7 +28,7 @@ fi
 models=${*:-tiny small}
 
 # name, arguments (+ for a space), exit status
-tests="args:one+two:7 files::0 memory::0 stdin::0 bdos:filename:0 cpmapi::0 cxx26::0"
+tests="args:one+two:7 files::0 memory::0 stdin::0 bdos:filename:0 cpmapi::0 cxx26::0 fs::0"
 
 fail=0
 for m in $models; do
@@ -36,6 +36,9 @@ for m in $models; do
     name=${t%%:*} rest=${t#*:}
     args=$(echo "${rest%:*}" | tr + ' ') status=${rest##*:}
     prog=$OUT/$name-$m.cmd
+    # <filesystem> needs about 62 KiB of code: the tiny model has 64 KiB
+    # for code and data together.
+    [ "$name-$m" = fs-tiny ] && continue
     # A C++ test is C++26. std::format does not fit in the 64 KiB code
     # segment of the tiny and small models (cxx26.cpp, -DNO_FORMAT).
     src=$here/$name.c cc=clang lang=

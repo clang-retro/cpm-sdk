@@ -324,6 +324,24 @@ static bool has_wildcards( const Fcb * f )
     return false;
 }
 
+// Whether a host file is read-only: it has no owner write permission.
+// This is the CP/M read-only attribute (t1').
+static bool read_only( const string & name )
+{
+    struct stat st;
+    return stat( name.c_str(), &st ) == 0 && !( st.st_mode & S_IWRITE );
+}
+
+// Set or clear the read-only attribute of a host file.
+static bool set_read_only( const string & name, bool ro )
+{
+    struct stat st;
+    if ( stat( name.c_str(), &st ) != 0 )
+        return false;
+    int mode = ro ? ( st.st_mode & ~( S_IWRITE | 022 ) ) : ( st.st_mode | S_IWRITE );
+    return chmod( name.c_str(), mode & 07777 ) == 0;
+}
+
 static long file_size( const string & name )
 {
     struct stat st;
@@ -444,6 +462,8 @@ static void dir_entry( const string & name )
     char n[ 11 ];
     to_fcb_name( name.c_str(), n );
     memcpy( p + 1, n, 11 );
+    if ( read_only( name ) )
+        p[ 9 ] |= 0x80;
     long size = file_size( name );
     uint32_t records = size < 0 ? 0 : (uint32_t) ( ( size + 127 ) / 128 );
     // The last extent, as a directory with 16 KiB extents would have.
@@ -550,6 +570,8 @@ static void bdos()
             remember_file( f, name );
             f->s2 = 0;
             set_rc( f, name );
+            if ( read_only( name ) )
+                f->t[ 0 ] |= 0x80;
             result = 0;
             break;
         }
@@ -631,7 +653,13 @@ static void bdos()
         case 26: g_dmaOff = dx; break;
         case 28: break;                             // write protect disk
         case 29: result = 0; break;                 // read-only vector
-        case 30: result = find_file( fcb_at( ds, dx ) ).empty() ? 0xff : 0; break;
+        case 30: // set file attributes: only t1', read-only, is kept
+        {
+            Fcb * f = fcb_at( ds, dx );
+            string name = find_file( f );
+            result = !name.empty() && set_read_only( name, f->t[ 0 ] & 0x80 ) ? 0 : 0xff;
+            break;
+        }
         case 32:
             if ( cpu.dl() == 0xff )
                 result = g_user;

@@ -4,6 +4,7 @@ Runs CP/M-86 `.CMD` programs on Linux, macOS (and, untested, Windows) for
 tests: it loads the program as the CCP does (8080, small and compact
 models), and emulates the BDOS: the console, and files in the current
 directory through FCBs, including random access and directory searches.
+The read-only attribute (t1') is the write permission of the host file.
 There is no BIOS, disk or CCP, and no CP/M-86 code is used.
 
     make
