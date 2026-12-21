@@ -52,4 +52,5 @@ Code is for the 8086, which runs on every PC.
   and data structures for all BDOS functions, `bios()`, the BDOS version,
   the base page, and `getch`, `getche`, `kbhit`, `putch` and `cputs`.
   Refer to [The `<cpm.h>` header](cpm-h.md).
-- C++ is compiled without exceptions and RTTI by default.
+- C++ is compiled without exceptions and RTTI by default. Refer to
+  [C++ programs](cxx.md).

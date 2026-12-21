@@ -9,6 +9,8 @@ For CP/M-86, the SDK has these parts:
   `malloc`, files through FCBs, the console and the other CP/M devices.
   The compiler-rt builtins are also in the sysroot. The sysroot has
   libraries for the tiny (8080) and small memory models.
+- The C++ library. This is libc++ and libc++abi from LLVM, with C++26
+  features. Refer to [C++ programs](cxx.md).
 - `<cpm.h>`. This header has `bdos()` and `bios()`, names and data
   structures for all BDOS calls, and console functions in the conio
   style.
@@ -22,6 +24,7 @@ For CP/M-80, refer to [CP/M-80](cpm80.md).
 ## Pages
 
 - [Using the SDK](using.md): the memory models and C programs.
+- [C++ programs](cxx.md): libc++, C++26, and what fits in 64 KiB.
 - [The `<cpm.h>` header](cpm-h.md): BDOS and BIOS calls and the CP/M
   data structures.
 - [Running programs](running.md)

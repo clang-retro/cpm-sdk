@@ -1,10 +1,11 @@
 #!/bin/sh
-# Build the tests in tests/ for each memory model and run them in
-# cpm86run, comparing their output with tests/<name>.out.
+# Build the tests in tests/ (C, and C++26 with libc++) for each memory
+# model and run them in cpm86run, comparing their output with
+# tests/<name>.out.
 #
 #   BIN=... SYSROOT=... tests/run-tests.sh [MODEL...]
 #
-#   BIN       directory with clang (i8086-unknown-cpm), jwlink and
+#   BIN       directory with clang and clang++ (i8086-unknown-cpm), jwlink and
 #             llvm-exe2cmd
 #   SYSROOT   the CP/M-86 sysroot (build-sysroot.sh)
 #   CPM86RUN  the emulator (default: tools/cpm86run/cpm86run, built here)
@@ -27,7 +28,7 @@ fi
 models=${*:-tiny small}
 
 # name, arguments (+ for a space), exit status
-tests="args:one+two:7 files::0 memory::0 stdin::0 bdos:filename:0 cpmapi::0"
+tests="args:one+two:7 files::0 memory::0 stdin::0 bdos:filename:0 cpmapi::0 cxx26::0 fs::0"
 
 fail=0
 for m in $models; do
@@ -35,9 +36,20 @@ for m in $models; do
     name=${t%%:*} rest=${t#*:}
     args=$(echo "${rest%:*}" | tr + ' ') status=${rest##*:}
     prog=$OUT/$name-$m.cmd
-    if ! "$BIN/clang" --target=i8086-unknown-cpm -mcmodel=$m \
-        --sysroot="$SYSROOT" -Os -Wall -Werror $CLANG_FLAGS \
-        "$here/$name.c" -o "$prog"; then
+    # <filesystem> needs about 62 KiB of code: the tiny model has 64 KiB
+    # for code and data together.
+    [ "$name-$m" = fs-tiny ] && continue
+    # A C++ test is C++26. std::format of a floating-point value does not
+    # fit in the 64 KiB code segment, and in the tiny model std::format
+    # does not fit at all (cxx26.cpp).
+    src=$here/$name.c cc=clang lang=
+    if [ -f "$here/$name.cpp" ]; then
+      src=$here/$name.cpp cc=clang++ lang="-std=c++2c -DNO_FLOAT_FORMAT"
+      [ "$m" = tiny ] && lang="$lang -DNO_FORMAT"
+    fi
+    if ! "$BIN/$cc" --target=i8086-unknown-cpm -mcmodel=$m \
+        --sysroot="$SYSROOT" -Os -Wall -Werror $lang $CLANG_FLAGS \
+        "$src" -o "$prog"; then
       echo "FAIL $name ($m): build"
       fail=1
       continue

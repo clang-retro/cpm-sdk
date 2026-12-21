@@ -1,8 +1,9 @@
 # For every pull request and push: build cpm86run and ntvcm, check the
 # scripts, and when clang-retro/llvm's llvm-prebuilt release has the
 # i8086-unknown-cpm target and llvm-exe2cmd, build the sysroot (picolibc
-# from clang-retro/picolibc's main branch, compiler-rt's builtins) and run
-# the tests in cpm86run in both memory models. When it has the
+# from clang-retro/picolibc's main branch, compiler-rt's builtins, and
+# libc++ with clang-retro/dos-sdk's script) and run the C and C++26 tests
+# in cpm86run in both memory models. When it has the
 # z80-unknown-cpm target, the same for CP/M-80 in ntvcm, on the Z80 and the
 # 8080.
 name: Check
@@ -67,18 +68,36 @@ jobs:
           else
             echo "::warning::$asset has no z80-unknown-cpm target yet; skipping the CP/M-80 tests"
           fi
-      - name: Get compiler-rt's builtins
+      - name: Get compiler-rt's builtins and libc++
         if: env.HAVE_CPM == '1' || env.HAVE_CPM80 == '1'
         uses: actions/checkout@v7
         with:
           repository: clang-retro/llvm
           ref: ${{ env.LLVM_SHA }}
           path: llvm
-          # The builtins' CMake files include compiler-rt/cmake and cmake.
+          # The builtins' CMake files include compiler-rt/cmake and cmake;
+          # the runtimes build of libc++ needs the rest.
           sparse-checkout: |
-            compiler-rt/lib/builtins
-            compiler-rt/cmake
             cmake
+            compiler-rt
+            libc
+            libcxx
+            libcxxabi
+            libunwind
+            llvm/cmake
+            llvm/utils/llvm-lit
+            runtimes
+            third-party
+          persist-credentials: false
+      - name: Get dos-sdk's libc++ script
+        if: env.HAVE_CPM == '1'
+        uses: actions/checkout@v7
+        with:
+          repository: clang-retro/dos-sdk
+          path: dos-sdk
+          sparse-checkout: |
+            scripts
+            runtime
           persist-credentials: false
       - name: Get picolibc
         if: env.HAVE_CPM == '1' || env.HAVE_CPM80 == '1'
@@ -103,7 +122,8 @@ jobs:
         if: env.HAVE_CPM == '1'
         run: |
           pip install meson ninja
-          LLVM_SRC=$PWD/llvm PICOLIBC_SRC=$PWD/picolibc ./build-sysroot.sh "$RUNNER_TEMP/i8086-cpm"
+          LLVM_SRC=$PWD/llvm PICOLIBC_SRC=$PWD/picolibc DOS_SDK=$PWD/dos-sdk \
+            ./build-sysroot.sh "$RUNNER_TEMP/i8086-cpm"
       - name: Tests
         if: env.HAVE_CPM == '1'
         run: SYSROOT=$RUNNER_TEMP/i8086-cpm tests/run-tests.sh
