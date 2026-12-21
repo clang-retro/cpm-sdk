@@ -25,6 +25,15 @@ compile a program:
     clang --target=i8086-unknown-cpm -Os hello.c -o hello.cmd
     clang --target=z80-unknown-cpm -Os hello.c -o hello.com
 
+To start a CMake project, use the [CMake template](https://github.com/clang-retro/cmake-template):
+
+```sh
+cmake -B build -DCLANG_RETRO_TARGET=i8086-unknown-cpm
+cmake --build build
+```
+
+Refer to [Start a CMake project](docs/cmake.md).
+
 ## Documentation
 
 Refer to [docs/index.md](docs/index.md).
