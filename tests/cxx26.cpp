@@ -3,11 +3,9 @@
 // prints "ALL PASSED" when every check passes. -DNO_FLOAT_FORMAT leaves
 // out std::format of a floating-point value, whose code does not fit in
 // the 64 KiB code segment of the small and compact memory models.
-// -DNO_RANGE_FORMAT leaves out std::format of a range, which does not fit
-// with the rest of the test in the compact model, where far data pointers
-// make the code larger.
-// -DNO_FORMAT leaves out all of std::format, for the tiny model, which has
-// 64 KiB for code and data together.
+// -DNO_FORMAT leaves out all of std::format: in the tiny model, which has
+// 64 KiB for code and data together, and in the compact model, where far
+// data pointers make the code of the whole test larger than 64 KiB.
 //
 //   clang++ -std=c++2c -Os cxx26.cpp -o cxx26.exe
 #include <algorithm>
@@ -153,10 +151,8 @@ static void test_format() {
         std::string("0x00ff 101 10"));
   check("format long", std::format("{}", 1234567890L),
         std::string("1234567890"));
-#ifndef NO_RANGE_FORMAT
   check("format range", std::format("{}", std::vector{1, 2, 3}),
         std::string("[1, 2, 3]"));
-#endif
   check("format bool/char", std::format("{} {} {:?}", true, 'x', "q"),
         std::string("true x \"q\""));
 #ifndef NO_FLOAT_FORMAT
