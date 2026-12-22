@@ -7,7 +7,7 @@ The sysroot is `--sysroot=DIR`, or `i8086-cpm/` next to clang's `bin/`.
 Build it with [`build-sysroot.sh`](../build-sysroot.sh) (it needs meson,
 ninja, and checkouts of clang-retro/llvm and clang-retro/picolibc).
 
-The driver compiles to OMF objects, links them with JWlink as a DOS
+The driver compiles to OMF objects, links them with omf-ld (lld) as a DOS
 `.COM` file (tiny) or `.EXE` file (small), and converts that to a `.CMD`
 file with `llvm-exe2cmd`:
 
