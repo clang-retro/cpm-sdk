@@ -5,7 +5,7 @@
 #
 #   BIN=... SYSROOT=... tests/run-tests.sh [MODEL...]
 #
-#   BIN       directory with clang and clang++ (i8086-unknown-cpm), jwlink and
+#   BIN       directory with clang and clang++ (i8086-unknown-cpm), omf-ld and
 #             llvm-exe2cmd
 #   SYSROOT   the CP/M-86 sysroot (build-sysroot.sh)
 #   CPM86RUN  the emulator (default: tools/cpm86run/cpm86run, built here)

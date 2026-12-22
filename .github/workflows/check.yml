@@ -106,18 +106,6 @@ jobs:
           repository: clang-retro/picolibc
           path: picolibc
           persist-credentials: false
-      - name: Get JWlink
-        if: env.HAVE_CPM == '1'
-        uses: actions/checkout@v7
-        with:
-          repository: clang-retro/jwlink
-          path: jwlink
-          persist-credentials: false
-      - name: Build JWlink
-        if: env.HAVE_CPM == '1'
-        run: |
-          make -C jwlink -f GccUnix.mak -j"$(nproc)"
-          cp jwlink/build/jwlinkLR/jwlink "$BIN/"
       - name: Build the sysroot
         if: env.HAVE_CPM == '1'
         run: |
