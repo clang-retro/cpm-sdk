@@ -5,43 +5,25 @@
 
 The CP/M SDK lets you make CP/M programs with clang from
 [clang-retro/llvm](https://github.com/clang-retro/llvm). It supports
-these systems:
+CP/M-86 on the 8086, and CP/M-80 on the Z80, 8080 and 8085. The SDK has
+a C library, the C++ library, emulators for tests, and examples.
 
-- CP/M-86 (CP/M-86 1.1, CP/M-86 Plus and Concurrent CP/M), with
-  `--target=i8086-unknown-cpm`.
-- CP/M-80 (CP/M 2.2, CP/M 3 and compatible systems) on the Z80, with
-  `--target=z80-unknown-cpm`, and on the 8080 and 8085, with
-  `--target=i8080-unknown-cpm`.
+Completeness: 100% ([how we measure it](docs/completeness.md))
 
-The SDK has a C library, emulators for tests, and examples.
+## Get started
 
-Completeness: 100% ([how we measure](docs/completeness.md))
-
-## Quick start
-
-Build the sysroot with [`build-sysroot.sh`](build-sysroot.sh). Then
-compile a program:
-
-    clang --target=i8086-unknown-cpm -Os hello.c -o hello.cmd
-    clang --target=z80-unknown-cpm -Os hello.c -o hello.com
-
-To start a CMake project, use the [CMake template](https://github.com/clang-retro/cmake-template):
-
-```sh
-cmake -B build -DCLANG_RETRO_TARGET=i8086-unknown-cpm
-cmake --build build
-```
-
-Refer to [Start a CMake project](docs/cmake.md).
+- [Quick start](docs/quick-start.md)
+- [Start a CMake project](docs/cmake.md).
 
 ## Documentation
 
-Refer to [docs/index.md](docs/index.md).
+- [All documentation](docs/index.md)
+- [CP/M-80](docs/cpm80.md)
+- [Running programs](docs/running.md)
 
 ## License
 
 The SDK is under the Apache License v2.0 with LLVM Exceptions, the
-license of the LLVM Project.
-You can use your own license for the programs that you build, but you
-must include the picolibc notices. Refer to [LICENSE](LICENSE) and
-[docs/license.md](docs/license.md).
+license of the LLVM Project. You can use your own license for the programs that you build,
+but you must include the picolibc notices. Refer to [LICENSE](LICENSE)
+and [docs/license.md](docs/license.md).

@@ -17,7 +17,7 @@ small models. It uses the libc++ script of
 - The C++26 language: pack indexing, `= delete("reason")`, the `_`
   placeholder and the rest that clang has.
 - Strings and streams, on the C library.
-- `<filesystem>` in the small model. See [Files](#files).
+- `<filesystem>` in the small model. Refer to [Files](#files).
 
 ## Limits
 

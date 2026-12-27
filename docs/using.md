@@ -16,7 +16,7 @@ file with `llvm-exe2cmd`:
   base page is at `DS:0000`.
 - **tiny**: the 8080 model, one group of up to 64 KiB for everything, with
   `CS = DS = ES`, the base page at offset 0 and the program at `0100h`,
-  just as in a `.COM` file.
+  as in a `.COM` file.
 
 CP/M-86 1.1 cannot relocate segment addresses in a program, so the other
 memory models (and `__far` data with a segment fixed at link time) are not
